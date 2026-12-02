@@ -78,26 +78,4 @@ class InstrumentoServicioTests {
         val resultado = servicio.eliminar(999)
         assertTrue(!resultado)
     }
-
-    @Test
-    fun `contar instrumentos debe devolver la cantidad total de instrumentos`() {
-        servicio.guardar(Instrumento(id = 1, nombre = "Guitarra", descripcion = null))
-        servicio.guardar(Instrumento(id = 2, nombre = "Piano", descripcion = null))
-        val resultado = servicio.contarInstrumentos()
-        assertEquals(2, actual = resultado)
-    }
-
-    @Test
-    fun `buscar por nombre debe devolver cuantos instrumentos hay con ese nombre`() {
-        servicio.guardar(Instrumento(id = 1, nombre = "Guitarra", descripcion = null))
-        servicio.guardar(Instrumento(id = 2, nombre = "Piano", descripcion = null))
-        servicio.guardar(Instrumento(id = 3, nombre = "guitarra Electrica", descripcion = null))
-
-        val resultado = servicio.buscarPorNombre("guitarra")
-        assertEquals(2, resultado.size)
-    }
-
-
-
-
 }

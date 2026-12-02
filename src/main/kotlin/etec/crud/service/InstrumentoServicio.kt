@@ -7,16 +7,6 @@ import org.springframework.stereotype.Service
 class InstrumentoServicio {
     private val instrumentos = mutableListOf<Instrumento>()
 
-    fun buscarPorNombre(nombre: String): List<Instrumento> {
-        return instrumentos.filter {
-            it.nombre.contains(nombre, ignoreCase = true)
-        }
-    }
-
-    fun contarInstrumentos() : Int{
-        return instrumentos.size
-    }
-
     fun guardar(instrumento: Instrumento): Instrumento {
         instrumentos.add(instrumento)
         return instrumento

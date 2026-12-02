@@ -11,7 +11,6 @@ import org.springframework.web.bind.annotation.PostMapping
 import org.springframework.web.bind.annotation.PutMapping
 import org.springframework.web.bind.annotation.RequestBody
 import org.springframework.web.bind.annotation.RequestMapping
-import org.springframework.web.bind.annotation.RequestParam
 import org.springframework.web.bind.annotation.RestController
 
 @RestController
@@ -20,33 +19,14 @@ class InstrumentoControlador(
     @Autowired private val servicio: InstrumentoServicio
 ) {
 
-    @GetMapping("/buscar")
-    fun buscarPorNombre(@RequestParam nombre: String): List<Instrumento>{
-        return servicio.buscarPorNombre(nombre)
-    }
-
-    @GetMapping("/contar")
-    fun contarInstrumentos(): Map<String, Int> {
-        return mapOf("total" to servicio.contarInstrumentos())
-    }
-
-
     @GetMapping
     fun listarTodos(): List<Instrumento> {
         return servicio.listarTodos()
     }
 
     @GetMapping("/{id}")
-    fun buscarPorId(@PathVariable id: Int): ResponseEntity<Any> {
-        if (id <= 0) {
-            return ResponseEntity.badRequest().body(
-                mapOf("error" to "ID debe ser un número positivo")
-            )
-        }
-
+    fun buscarPorId(@PathVariable id: Int): ResponseEntity<Instrumento> {
         val instrumento = servicio.buscarPorId(id)
-
-
         return if (instrumento == null) {
             ResponseEntity.notFound().build()
         } else {
@@ -64,14 +44,7 @@ class InstrumentoControlador(
     }
 
     @PutMapping("/{id}")
-    fun actualizar(@PathVariable id: Int, @RequestBody instrumento: Instrumento): ResponseEntity<Any> {
-
-        if (id <= 0) {
-            return ResponseEntity.badRequest().body(
-                mapOf("error" to "ID debe ser un número positivo")
-            )
-        }
-
+    fun actualizar(@PathVariable id: Int, @RequestBody instrumento: Instrumento): ResponseEntity<Instrumento> {
         if (instrumento.nombre.isBlank()) {
             return ResponseEntity.badRequest().build()
         }
@@ -84,12 +57,7 @@ class InstrumentoControlador(
     }
 
     @DeleteMapping("/{id}")
-    fun eliminar(@PathVariable id: Int): ResponseEntity<Any> {
-        if (id <= 0) {
-            return ResponseEntity.badRequest().body(
-                mapOf("error" to "ID debe ser un número positivo")
-            )
-        }
+    fun eliminar(@PathVariable id: Int): ResponseEntity<Void> {
         val eliminado = servicio.eliminar(id)
         return if (!eliminado) {
             ResponseEntity.notFound().build()
